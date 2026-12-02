@@ -1,15 +1,9 @@
 import { useEffect, useRef } from 'react';
 import Matter from 'matter-js';
 import gsap from 'gsap';
-import { assetUrl } from '../../data/media';
-import { SKILL_CAPSULES } from '../../data/siteContent';
+import { assetUrl } from '../../../shared/utils/media';
+import { PERSONAL_PORTFOLIO_DATA } from '../data';
 
-/**
- * Native React + Matter.js port of assets/js/lib/throwable.js.
- * Renders the 10 draggable chamfered tool pills inside .capsule-section with
- * IntersectionObserver rain trigger (80ms stagger), mouse drag constraint,
- * top boundary lock after settling, and clean teardown on unmount.
- */
 export function PhysicsCapsules() {
   const sceneRef = useRef<HTMLDivElement>(null);
 
@@ -42,9 +36,7 @@ export function PhysicsCapsules() {
 
     const mouseConstraint = Matter.MouseConstraint.create(engine, {
       mouse,
-      constraint: {
-        render: { visible: false },
-      },
+      constraint: { render: { visible: false } },
     });
     Matter.Composite.add(engine.world, [mouseConstraint]);
 
@@ -168,7 +160,10 @@ export function PhysicsCapsules() {
         bodies.forEach((b) => {
           if (b.position.y > height) Matter.Body.setPosition(b, { x: b.position.x, y: height / 2 });
           if (b.position.x > width) {
-            Matter.Body.setPosition(b, { x: gsap.utils.random(60, Math.max(80, width - 60)), y: b.position.y });
+            Matter.Body.setPosition(b, {
+              x: gsap.utils.random(60, Math.max(80, width - 60)),
+              y: b.position.y,
+            });
           }
         });
       }, 250);
@@ -196,7 +191,7 @@ export function PhysicsCapsules() {
       <div className="container">
         <div className="capsule-wrapper" data-t-throwable-scene="true" ref={sceneRef}>
           <div className="capsule-list">
-            {SKILL_CAPSULES.map((cap) => (
+            {PERSONAL_PORTFOLIO_DATA.capsules.map((cap) => (
               <p className="capsule-item" data-t-throwable-el="" key={cap.alt}>
                 <span>
                   <img src={assetUrl(cap.src)} alt={cap.alt} />

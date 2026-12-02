@@ -1,19 +1,20 @@
 import { useState } from 'react';
-import { assetUrl } from '../../data/media';
-import { FAQ_ITEMS } from '../../data/siteContent';
+import { assetUrl } from '../../../shared/utils/media';
+import { BRANDING_AGENCY_DATA } from '../data';
 
 export function FaqAccordion() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const { faq } = BRANDING_AGENCY_DATA;
+  const [openId, setOpenId] = useState<string | null>(faq.items[0].id);
 
   return (
     <section className="faq-section">
       <div
         className="bg-glow left"
-        style={{ backgroundImage: `url("${assetUrl('assets/img/glow-4.png')}")` }}
+        style={{ backgroundImage: `url("${assetUrl(faq.glowLeft)}")` }}
       ></div>
       <div
         className="bg-glow right"
-        style={{ backgroundImage: `url("${assetUrl('assets/img/glow-3.png')}")` }}
+        style={{ backgroundImage: `url("${assetUrl(faq.glowRight)}")` }}
       ></div>
       <div className="container">
         <div className="section-heading text-center mb-40">
@@ -30,7 +31,7 @@ export function FaqAccordion() {
         <div className="row">
           <div className="col-lg-8 offset-lg-2">
             <div className="accordion" id="accordionExample" data-animate="" data-delay="0.2">
-              {FAQ_ITEMS.map((item) => {
+              {faq.items.map((item) => {
                 const isOpen = openId === item.id;
                 return (
                   <div className="accordion-item" key={item.id}>

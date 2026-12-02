@@ -1,12 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { Preloader } from './components/shell/Preloader';
-import { MagicCursor } from './components/shell/MagicCursor';
-import { PersonalPortfolioPage } from './pages/PersonalPortfolioPage';
-import { BrandingServicesPage } from './pages/BrandingServicesPage';
-import { AboutUsPage } from './pages/AboutUsPage';
-import { DesignStudioPage } from './pages/DesignStudioPage';
-import { BrandingAgencyPage } from './pages/BrandingAgencyPage';
-import { ROUTES } from './data/navigation';
+import { Preloader } from './shared/components/Preloader';
+import { MagicCursor } from './shared/components/MagicCursor';
+import { ROUTES } from './shared/utils/navigation';
+import { PersonalPortfolioPage } from './websites/01-personal-portfolio';
+import { BrandingServicesPage } from './websites/02-branding-services';
+import { AboutUsPage } from './websites/03-about-us';
+import { DesignStudioPage } from './websites/04-design-studio';
+import { BrandingAgencyPage } from './websites/05-branding-agency';
 
 export function App() {
   return (

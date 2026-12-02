@@ -5,10 +5,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import './styles/fontawesome.min.css';
-import './styles/odometer.min.css';
-import './styles/common-style.css';
-import './styles/main.css';
+import './shared/styles/fontawesome.min.css';
+import './shared/styles/odometer.min.css';
+import './shared/styles/common-style.css';
+import './shared/styles/main.css';
 
 import { App } from './App';
 

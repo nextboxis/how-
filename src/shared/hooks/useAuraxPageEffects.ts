@@ -5,7 +5,7 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { CustomEase } from 'gsap/CustomEase';
 import SplitType from 'split-type';
 import { HoverEffectManager } from '../lib/HoverEffectEngine';
-import { assetUrl } from '../data/media';
+import { assetUrl } from '../utils/media';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, CustomEase);
 gsap.config({ nullTargetWarn: false });
@@ -50,6 +50,8 @@ export function useAuraxPageEffects(routeKey: string): void {
         const wrapper = document.getElementById('smooth-wrapper');
         const content = document.getElementById('smooth-content');
         if (wrapper && content) {
+          wrapper.scrollTop = 0;
+          wrapper.scrollLeft = 0;
           ScrollTrigger.normalizeScroll(false);
           ScrollSmoother.get()?.kill();
           const smoother = ScrollSmoother.create({
@@ -58,7 +60,19 @@ export function useAuraxPageEffects(routeKey: string): void {
             smooth: 2,
             effects: true,
           });
+          // Intercept native scrollIntoView / Tab-focus / anchor jumps that shift
+          // #smooth-wrapper.scrollTop directly and desync ScrollSmoother & ScrollTrigger.
+          const onWrapperScroll = () => {
+            if (wrapper.scrollTop !== 0) {
+              const delta = wrapper.scrollTop;
+              wrapper.scrollTop = 0;
+              smoother.scrollTop(smoother.scrollTop() + delta);
+              ScrollTrigger.update();
+            }
+          };
+          wrapper.addEventListener('scroll', onWrapperScroll, { passive: true });
           return () => {
+            wrapper.removeEventListener('scroll', onWrapperScroll);
             smoother.kill();
           };
         }
@@ -189,7 +203,7 @@ export function useAuraxPageEffects(routeKey: string): void {
         if (!instant) {
           toVars.scrollTrigger = {
             trigger: elem,
-            start: 'top 98%',
+            start: 'top bottom',
             once: true,
           };
         }
@@ -627,6 +641,7 @@ export function useAuraxPageEffects(routeKey: string): void {
 
     // Debounced ScrollTrigger.refresh() whenever images/videos/fonts/preloader change height
     let refreshTimer = 0;
+    let settledTimer = 0;
     const scheduleRefresh = () => {
       if (disposed) return;
       window.clearTimeout(refreshTimer);
@@ -648,10 +663,27 @@ export function useAuraxPageEffects(routeKey: string): void {
     window.addEventListener('aurax:preloader-done', scheduleRefresh);
     document.fonts?.ready.then(scheduleRefresh);
     scheduleRefresh();
+    settledTimer = window.setTimeout(() => {
+      if (!disposed) {
+        ScrollTrigger.refresh();
+        if (window.location.hash) {
+          const target = document.querySelector<HTMLElement>(window.location.hash);
+          const smoother = ScrollSmoother.get();
+          if (target) {
+            if (smoother) {
+              smoother.scrollTo(target, true);
+            } else {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+      }
+    }, 600);
 
     return () => {
       disposed = true;
       window.clearTimeout(refreshTimer);
+      window.clearTimeout(settledTimer);
       resizeObserver?.disconnect();
       window.removeEventListener('load', scheduleRefresh);
       window.removeEventListener('aurax:preloader-done', scheduleRefresh);

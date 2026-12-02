@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { assetUrl } from '../../data/media';
+import { assetUrl } from '../utils/media';
 import {
   MAIN_NAV_ITEMS,
   OFFCANVAS_NAV_ITEMS,
   ROUTES,
   SITE_CONTACT,
   type NavLinkItem,
-} from '../../data/navigation';
+} from '../utils/navigation';
 
 interface MainHeaderProps {
   variant: 'drawer' | 'horizontal';
@@ -448,15 +448,17 @@ export function MainHeader({ variant }: MainHeaderProps) {
               </div>
               <div className="offcanvas-info-box">
                 <div className="map-wrapper">
-                  <iframe
-                    title="Studio Location"
-                    src={SITE_CONTACT.mapEmbedUrl}
-                    width="100%"
-                    height="150"
-                    style={{ border: 0 }}
-                    loading="lazy"
-                    allowFullScreen
-                  ></iframe>
+                  {offcanvasOpen && (
+                    <iframe
+                      title="Studio Location"
+                      src={SITE_CONTACT.mapEmbedUrl}
+                      width="100%"
+                      height="150"
+                      style={{ border: 0 }}
+                      loading="lazy"
+                      allowFullScreen
+                    ></iframe>
+                  )}
                 </div>
 
                 <h4 className="offcanvas-info-title">Get In Touch</h4>

@@ -1,13 +1,8 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { assetUrl } from '../../data/media';
-import { IMAGE_TRAIL_IMAGES } from '../../data/siteContent';
+import { assetUrl } from '../../../shared/utils/media';
+import { DESIGN_STUDIO_DATA } from '../data';
 
-/**
- * Native React port of assets/js/image-trail.js for Design Studio hero.
- * Spawns next preloaded image every 100px of cursor travel using lerp(0.1)
- * and GSAP expo.out/power1.out/quint.out timeline.
- */
 export function ImageTrailLayer() {
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -130,7 +125,7 @@ export function ImageTrailLayer() {
 
   return (
     <div className="image-trail-wrap" ref={wrapRef}>
-      {IMAGE_TRAIL_IMAGES.map((src, idx) => (
+      {DESIGN_STUDIO_DATA.hero.trailImages.map((src, idx) => (
         <img
           key={src}
           className="image-trail__img"
